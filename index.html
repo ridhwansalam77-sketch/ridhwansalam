@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Zone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #111;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e50914;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .menu a:hover {
+            color: #e50914;
+        }
+
+        .login {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .65)),
+                url("") center/cover;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: none;
+            background: #e50914;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Categories */
+        .categories {
+            width: 86%;
+            margin: 35px auto 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .categories button {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .categories button:hover,
+        .categories .active {
+            background: #e50914;
+            color: white;
+            border-color: #e50914;
+        }
+
+        /* Main */
+        .container {
+            width: 86%;
+            margin: 30px auto 60px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #777;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .card-content p {
+            color: #777;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .info {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            color: #f5a400;
+            font-weight: bold;
+        }
+
+        .result {
+            color: #e50914;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 45px 7% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer li {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .categories a {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: blue;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .categories a:hover {
+            background: red;
+        }
+        .Img{
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            Football <span>Zone</span>
+        </div>
+
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Madrid.html">Real Madrid</a></li>
+            <li><a href="Barcelona.html">Barcelona</a></li>
+            <li><a href="PSG.html">PSG</a></li>
+            <li><a href="Countact.html">Contact</a></li>
+        </ul>
+
+        <button class="login">Login</button>
+
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div>
+            <img src="Home.PNG">
+            <h1>Welcome to Football Zone</h1>
+
+            <p>
+                Latest football teams, players and match results
+            </p>
+
+            <button>
+                View Results
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- Categories -->
+    <div class="categories">
+
+        <button class="active">All</button>
+
+        <a href="Madrid.html">Real Madrid</a>
+
+        <a href="Barcelona.html">FC Barcelona</a>
+
+        <a href="PSG.html">Paris Saint-Germain</a>
+
+    </div>
+
+
+    <!-- Football Teams -->
+    <main class="container">
+
+        <div class="title">
+
+            <h2>Football Teams</h2>
+
+            <p>
+                Check the latest information about popular football clubs.
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+            <!-- Real Madrid -->
+            <div class="card">
+
+                <img src="Pic Madrid/Brahim Diaz(1).jpg" alt="Real Madrid">
+
+                <div class="card-content">
+
+                    <h3>Real Madrid</h3>
+
+                    <p>
+                        Real Madrid is one of the most famous football clubs
+                        in the world.
+                    </p>
+
+                    <div class="info">
+
+                        <span class="rating">
+                            ★★★★★ 5.0
+                        </span>
+
+                        <span class="result">
+                            View Result
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Barcelona -->
+            <div class="card">
+
+                <img src="Pic Barcelona/Lamine Yamal(1).jpg" alt="Barcelona">
+
+                <div class="card-content">
+
+                    <h3>FC Barcelona</h3>
+
+                    <p>
+                        Barcelona is a popular Spanish club with many great
+                        football players.
+                    </p>
+
+                    <div class="info">
+
+                        <span class="rating">
+                            ★★★★★ 4.9
+                        </span>
+
+                        <span class="result">
+                            View Result
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PSG -->
+            <div class="card">
+
+                <img src="Pic PSG/Achraf Hakimi(1).jpg" alt="PSG">
+
+                <div class="card-content">
+
+                    <h3>Paris Saint-Germain</h3>
+
+                    <p>
+                        PSG is a top French football club based in Paris.
+                        Football players
+                    </p>
+
+                    <div class="info">
+
+                        <span class="rating">
+                            ★★★★★ 4.8
+                        </span>
+
+                        <span class="result">
+                            View Result
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Results -->
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=800&q=80"
+                    alt="Football match">
+
+                <div class="card-content">
+
+                    <h3>Football Results</h3>
+
+                    <p>
+                        Find recent football match results and important
+                        game information.
+                    </p>
+
+                    <div class="info">
+
+                        <span class="rating">
+                            ★★★★★ 4.7
+                        </span>
+
+                        <span class="result">
+                            Buy
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Players -->
+            <div class="card">
+
+                <img src="Top.JPG"
+                    alt="Football players">
+
+                <div class="card-content">
+
+                    <h3>Top Players</h3>
+
+                    <p>
+                        Learn more about famous players and their football
+                        performances.
+                    </p>
+
+                    <div class="info">
+                        
+
+                        <span class="rating">
+                            ★★★★★ 4.9
+                        </span>
+
+                        <span class="result">
+                            Players
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Fixtures -->
+            <div class="card">
+
+                <img src="Pic Barcelona/world.JPG"
+                    alt="Football stadium">
+
+                <div class="card-content">
+
+                    <h3>World Cup</h3>
+
+                    <p>
+                        Champian.................................................
+                        World Cup
+                    </p>
+
+                    <div class="info">
+
+                        <span class="rating">
+                            ★★★★★ 4.8
+                        </span>
+
+                        <span class="result">
+                            Buy
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>📍 Phnom Penh, Cambodia</p>
+
+                <p>📞 +855 973 14 41 14</p>
+
+                <p>✉️ ridhwansalam77@gmail.com</p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Our Links</h3>
+
+                <ul>
+                    <li>About Us</li>
+                    <li>Teams</li>
+                    <li>Results</li>
+                    <li>Players</li>
+                    <li>News</li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3>Help Center</h3>
+
+                <ul>
+                    <li>FAQ</li>
+                    <li>Contact</li>
+                    <li>Privacy</li>
+                    <li>Terms</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 Football Zone. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kenzy Sport Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Khmer", sans-serif;
+            background: #242424;
+            color: white;
+            line-height: 1.8;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 92px;
+            background: #171717;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.55);
+        }
+
+
+        /* LOGO */
+
+        .brand img {
+            width: 62px;
+            height: 62px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+        }
+
+
+        /* MENU BUTTON */
+
+        .menu-btn {
+            width: 50px;
+            height: 50px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #333;
+        }
+
+
+        /* MENU */
+
+        .nav-menu {
+            position: absolute;
+
+            right: 25px;
+            top: 82px;
+
+            width: 220px;
+
+            background: #202020;
+
+            border-radius: 15px;
+
+            padding: 10px;
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.55);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(-10px);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-menu.show {
+            opacity: 1;
+            visibility: visible;
+
+            transform: translateY(0);
+        }
+
+
+        .nav-menu a {
+            display: block;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 15px;
+
+            border-radius: 10px;
+
+            transition: 0.25s;
+        }
+
+
+        .nav-menu a:hover {
+            background: #3a3a3a;
+
+            padding-left: 22px;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            background: #505050;
+
+            padding: 52px 18px 65px;
+
+            text-align: center;
+        }
+
+
+        .hero>h1 {
+            font-size: clamp(34px, 7vw, 50px);
+
+            font-weight: 900;
+
+            margin-bottom: 32px;
+        }
+
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            max-width: 650px;
+
+            margin: auto;
+
+            padding: 34px 30px 40px;
+
+            background: #171717;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.5);
+
+            animation:
+                cardIn 0.8s ease both;
+        }
+
+
+        /* CARD ANIMATION */
+
+        @keyframes cardIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* PROFILE IMAGE */
+
+        .profile-image {
+
+            width: min(290px, 85vw);
+
+            height: 390px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            display: block;
+
+            margin: 0 auto 25px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+
+        /* TITLE */
+
+        .profile-card h2 {
+
+            font-size:
+                clamp(24px, 5vw, 32px);
+
+            margin-bottom: 20px;
+        }
+
+
+        /* TEXT */
+
+        .profile-card p {
+
+            color: #eee;
+
+            font-size: 18px;
+
+            margin-bottom: 12px;
+
+            text-align: left;
+        }
+
+
+        /* SOCIAL TITLE */
+
+        .profile-card h3 {
+
+            font-size: 27px;
+
+            margin: 28px 0 18px;
+        }
+
+
+        /* ================= SOCIAL ================= */
+
+        .social {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .social a {
+
+            width: 70px;
+            height: 70px;
+
+            background: white;
+
+            color: #111;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            text-decoration: none;
+
+            font-size: 42px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .social a:hover {
+
+            transform:
+                translateY(-8px) scale(1.06);
+
+            box-shadow:
+                0 10px 20px rgba(255, 255, 255, 0.18);
+        }
+
+
+        /* SOCIAL COLORS */
+
+        .social a:nth-child(1) {
+            color: #1877f2;
+        }
+
+        .social a:nth-child(2) {
+            color: #e1306c;
+        }
+
+        .social a:nth-child(3) {
+            color: #e53935;
+        }
+
+        .social a:nth-child(4) {
+            color: #229ed9;
+        }
+
+        .social a:nth-child(5) {
+            color: #111;
+        }
+
+
+        /* ================= CONTENT ================= */
+
+        .content {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            padding: 65px 30px;
+        }
+
+
+        .section {
+
+            margin-bottom: 65px;
+
+            scroll-margin-top: 110px;
+        }
+
+
+        .section h2 {
+
+            text-align: center;
+
+            font-size:
+                clamp(30px, 6vw, 40px);
+
+            font-weight: 900;
+
+            margin-bottom: 22px;
+        }
+
+
+        .section p {
+
+            font-size: 19px;
+
+            color: #eee;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* ================= SKILLS ================= */
+
+        .skills {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 14px;
+        }
+
+
+        .skills div {
+
+            background: #303030;
+
+            padding: 16px 20px;
+
+            border-radius: 12px;
+
+            font-size: 19px;
+
+            transition: 0.3s;
+        }
+
+
+        .skills div:hover {
+
+            transform:
+                translateY(-5px);
+
+            background: #3b3b3b;
+        }
+
+
+        /* ================= CONTACT ================= */
+
+        .contact p {
+
+            font-size: 19px;
+
+            margin: 12px 0;
+        }
+
+
+        /* ================= SCROLL ANIMATION ================= */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+
+        .reveal.active {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #292929;
+
+            border-top:
+                3px solid white;
+
+            text-align: center;
+
+            padding: 15px 10px;
+
+            font-size: 16px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                height: 88px;
+
+                padding:
+                    0 24px;
+            }
+
+
+            .brand img {
+
+                width: 56px;
+                height: 56px;
+            }
+
+
+            .nav-menu {
+
+                right: 18px;
+
+                width:
+                    calc(100% - 36px);
+            }
+
+
+            .hero {
+
+                padding:
+                    40px 10px 50px;
+            }
+
+
+            .profile-card {
+
+                padding:
+                    28px 17px 35px;
+            }
+
+
+            .profile-image {
+
+                height: 380px;
+            }
+
+
+            .profile-card p,
+            .section p,
+            .skills div,
+            .contact p {
+
+                font-size: 17px;
+            }
+
+
+            .social a {
+
+                width: 62px;
+                height: 62px;
+
+                font-size: 36px;
+            }
+
+
+            .content {
+
+                padding:
+                    55px 28px;
+            }
+
+
+            .skills {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            footer {
+
+                font-size: 13px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+
+        <button class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index kh.html">ទំព័រដើម</a>
+            <a href="Madrid kh.html">ម</a>
+            <a href="Barcelona kh.html">ជំនាញ</a>
+            <a href="PSG kh.html">ការសិក្សា</a>
+            <a href="Countact kh.html">ទំនាក់ទំនង</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <h1>ព័ត៌មានអំពីខ្ញុំ</h1>
+
+        <div class="profile-card">
+
+            <img src="Pic Madrid/Me.jpg" class="profile-image" alt="Profile">
+
+            <h2>
+                សួស្តី! ខ្ញុំឈ្មោះ រីតវ៉ាន់
+            </h2>
+
+            <p>
+                សួស្តីអ្នកទាំងអស់គ្នា។ ខ្ញុំជាសមាជិក
+                Football Zone ដែលមានចំណាប់អារម្មណ៍
+                លើកីឡា បច្ចេកវិទ្យា និង Web Development។
+            </p>
+
+            <p>
+                ខ្ញុំចូលចិត្តរៀនអ្វីថ្មីៗ និងអភិវឌ្ឍជំនាញ
+                របស់ខ្ញុំឱ្យកាន់តែប្រសើរ។
+            </p>
+
+            <h3>
+                ទំនាក់ទំនងជាមួយខ្ញុំ
+            </h3>
+
+            <div class="social">
+
+                <a href="https://www.facebook.com/share/1VQ3xpcnSa/?mibextid=wwXIfr" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/rdhn_.wann?igsh=cjVjbnh5czJ1ZW5o&utm_source=qr"
+                    aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://maps.app.goo.gl/jbKDFnhnuawXJ9dJ8" aria-label="Location">
+                    <i class="fa-solid fa-location-dot"></i>
+                </a>
+
+                <a href="https://t.me/ridhwansalam77" aria-label="Telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@ridhwan.salam?_r=1&_t=ZS-98tkf8XB7zx
+" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <!-- ABOUT -->
+        <section class="section reveal" id="about">
+
+            <h2>អំពីខ្ញុំ</h2>
+
+            <p>
+                ខ្ញុំជានិស្សិតដែលមានចំណាប់អារម្មណ៍
+                លើការរចនាគេហទំព័រ និងបច្ចេកវិទ្យា។
+            </p>
+
+            <p>
+                ខ្ញុំចូលចិត្តបង្កើត Website ដែលមានភាពស្អាត
+                ទំនើប និងងាយស្រួលប្រើ។
+            </p>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section class="section reveal" id="skills">
+
+            <h2>ជំនាញ</h2>
+
+            <div class="skills">
+
+                <div>HTML & CSS</div>
+
+                <div>Web Development</div>
+
+                <div>Graphic Design</div>
+
+                <div>Computer Technology</div>
+
+                <div>Sports & Football</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+        <section class="section reveal" id="education">
+
+            <h2>ការសិក្សា</h2>
+
+            <p>
+                🎓 កំពុងសិក្សាជំនាញបច្ចេកវិទ្យាព័ត៌មាន
+            </p>
+
+            <p>
+                💻 ផ្តោតលើ Web Development និង Computer
+            </p>
+
+            <p>
+                📚 រៀន HTML, CSS និងបច្ចេកវិទ្យាថ្មីៗ
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="section contact reveal" id="contact">
+
+            <h2>ទំនាក់ទំនង</h2>
+
+            <p>
+                <strong>Facebook:</strong>
+                Ridhwan Salam
+            </p>
+
+            <p>
+                <strong>Instagram:</strong>
+                rdhn_wann
+            </p>
+
+            <p>
+                <strong>Telegram:</strong>
+                Salam Ridvan
+            </p>
+
+            <p>
+                <strong>TikTok:</strong>
+                ridhwan.salam
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Football Zone. រក្សាសិទ្ធិគ្រប់យ៉ាង
+    </footer>
+
+
+    <!-- JAVASCRIPT FOR MENU -->
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+
+            navMenu.classList.toggle("show");
+
+            if (navMenu.classList.contains("show")) {
+
+                menuBtn.innerHTML =
+                    '<i class="fa-solid fa-xmark"></i>';
+
+            } else {
+
+                menuBtn.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            }
+
+        });
+
+
+        // Close menu after clicking link
+
+        document.querySelectorAll(".nav-menu a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("show");
+
+                menuBtn.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+
+        // Scroll Animation
+
+        const revealItems =
+            document.querySelectorAll(".reveal");
+
+        const observer =
+            new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+
+        revealItems.forEach(item => {
+
+            observer.observe(item);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
